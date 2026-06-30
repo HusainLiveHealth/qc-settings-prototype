@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QC Settings — CrelioHealth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sidebar-width: 248px;
+      --blue-primary: #2d7dd2;
+      --blue-primary-hover: #256bb8;
+      --blue-qc-header: #3b82c4;
+      --green-logo: #22a06b;
+      --text-primary: #1a1a1a;
+      --text-secondary: #5c5c5c;
+      --text-muted: #8a8a8a;
+      --border-light: #e5e5e5;
+      --bg-page: #f0f1f3;
+      --bg-sidebar: #ffffff;
+      --bg-active-nav: #ebebeb;
+      --bg-card: #ffffff;
+      --bg-option-hover: #fafafa;
+      --tag-beta: #e67e22;
+      --tag-new: #e67e22;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-btn: 5px;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--text-primary);
+      background: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ——— Sidebar ——— */
+    .sidebar {
+      width: var(--sidebar-width);
+      min-width: var(--sidebar-width);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      position: fixed;
+      left: 0;
+      top: 0;
+      overflow: hidden;
+    }
+
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .sidebar-top {
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .logo-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: #2d2d2d;
+      letter-spacing: -0.02em;
+    }
+
+
+    .user-block {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6b9fd4 0%, #4a7fb8 100%);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .user-info { flex: 1; min-width: 0; }
+
+    .user-greeting {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .user-lab {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .user-chevron {
+      width: 14px;
+      height: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .nav-search-wrap {
+      padding: 10px 12px;
+    }
+
+    .nav-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f5f5f5;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .nav-search input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 12px;
+      color: var(--text-secondary);
+      outline: none;
+      font-family: inherit;
+    }
+
+    .nav-search input::placeholder { color: #aaa; }
+
+    .nav-search kbd {
+      font-size: 10px;
+      padding: 2px 5px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+      color: var(--text-muted);
+      font-family: inherit;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 4px 0 8px;
+    }
+
+    .nav-item > a,
+    .nav-item > button.nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px 7px 16px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 400;
+      width: 100%;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+    }
+
+    .nav-item > a:hover,
+    .nav-item > button.nav-link:hover {
+      background: #f5f5f5;
+    }
+
+    .nav-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      opacity: 0.75;
+    }
+
+    .nav-chevron {
+      margin-left: auto;
+      width: 12px;
+      height: 12px;
+      opacity: 0.5;
+    }
+
+    .nav-tag {
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 2px 5px;
+      border-radius: 3px;
+      background: #fff3e6;
+      color: var(--tag-beta);
+      margin-left: 4px;
+    }
+
+    .nav-tag.new { color: var(--tag-new); }
+
+    /* QC expanded section */
+    .nav-section-qc {
+      margin: 2px 8px 4px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .nav-section-qc .nav-qc-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      background: var(--blue-qc-header);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 500;
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    }
+
+    .nav-section-qc .nav-qc-header .nav-icon { opacity: 1; filter: brightness(10); }
+
+    .nav-section-qc .nav-qc-header .nav-chevron {
+      opacity: 0.9;
+      filter: brightness(10);
+    }
+
+    .nav-sublist {
+      list-style: none;
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-top: none;
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+      padding: 4px 0;
+    }
+
+    .nav-sublist .nav-item > a {
+      padding-left: 36px;
+      font-size: 12px;
+    }
+
+    .nav-sublist .nav-item.active > a {
+      background: var(--bg-active-nav);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border-light);
+      padding: 10px 0 12px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer .nav-item > a {
+      padding: 6px 16px;
+      font-size: 12px;
+    }
+
+    .footer-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 8px 16px 4px;
+    }
+
+    .lang-select {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    /* ——— Main ——— */
+    .main {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      min-height: 100vh;
+      background: var(--bg-page);
+    }
+
+    .main-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px 16px;
+      background: var(--bg-page);
+      width: 100%;
+    }
+
+    .main-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.03em;
+    }
+
+    .btn-save {
+      background: var(--blue-primary);
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: var(--radius-btn);
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    .btn-save:hover {
+      background: var(--blue-primary-hover);
+    }
+
+    .main-content {
+      padding: 0 40px 40px;
+      max-width: 860px;
+    }
+
+    .settings-section {
+      margin-bottom: 28px;
+    }
+
+    .settings-section h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .settings-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 14px;
+      max-width: 640px;
+    }
+
+    .options-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .option-row:hover {
+      background: var(--bg-option-hover);
+    }
+
+    .option-row:has(input:checked) {
+      border-color: #c5d4e8;
+      background: #fafbfd;
+    }
+
+    .option-row input[type="radio"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--blue-primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option-body { flex: 1; }
+
+    .option-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .option-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+
+    .option-formula {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      letter-spacing: 0.01em;
+    }
+
+    .option-levels {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* ——— Device QC sample IDs ——— */
+    .device-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .device-search {
+      flex: 1;
+      max-width: 280px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+    }
+
+    .device-search input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
+      color: var(--text-primary);
+    }
+
+    .device-search input::placeholder { color: #aaa; }
+
+    .device-count {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    .device-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .device-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+    }
+
+    .device-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .device-sample-input {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      outline: none;
+      color: var(--text-primary);
+    }
+
+    .device-sample-input::placeholder {
+      color: #aaa;
+    }
+
+    .device-sample-input:focus {
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 0 2px rgba(45, 125, 210, 0.15);
+    }
+
+    .device-card.hidden-by-search {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-scroll">
+        <div class="sidebar-top">
+          <div class="logo">
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="11" fill="#22a06b"/>
+              <path d="M7 12.5l3.5 3.5 6.5-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="logo-text">CrelioHealth</span>
+          </div>
+          <div class="user-block">
+            <div class="avatar">HD</div>
+            <div class="user-info">
+              <div class="user-greeting">Hello Husain Dummy Lab</div>
+              <div class="user-lab">#3823 - Husain dummy lab</div>
+            </div>
+            <svg class="user-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+
+        <div class="nav-search-wrap">
+          <div class="nav-search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
+            <input type="text" placeholder="Navigation Search" readonly />
+            <kbd>⌘</kbd><kbd>K</kbd>
+          </div>
+        </div>
+
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Operation</a></li>
+          <li class="nav-item"><a href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 16l4-6 4 4 5-8"/></svg>Operations Dashboard</a></li>
+          <li class="nav-item"><a href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Waiting List</a></li>
+          <li class="nav-item"><a href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Critical Callout Worklist</a></li>
+          <li class="nav-item"><a href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Device Results Validation <span class="nav-tag">Beta</span></a></li>
+          <li class="nav-item"><a href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>RT-PCR Plating</a></li>
+          <li class="nav-item"><a href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>Archives</a></li>
+          <li class="nav-item"><a href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Operation / Service Status</a></li>
+          <li class="nav-item"><a href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>Report Prints</a></li>
+          <li class="nav-item"><a href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>Sample Tracking</a></li>
+          <li class="nav-item"><a href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7h-9M14 17H5M20 7l-3-4M20 7l-3 4M5 17l3 4M5 17l3-4"/></svg>Inventory Management</a></li>
+          <li class="nav-item"><a href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>TAT Analytics <span class="nav-tag new">New</span></a></li>
+        </ul>
+
+        <div class="nav-section-qc">
+          <button type="button" class="nav-qc-header" aria-expanded="true">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            Quality Control
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+          </button>
+          <ul class="nav-sublist">
+            <li class="nav-item"><a href="#">QC Dashboard <span class="nav-tag new">New</span></a></li>
+            <li class="nav-item"><a href="#">QC List</a></li>
+            <li class="nav-item"><a href="#">LJ Chart</a></li>
+            <li class="nav-item"><a href="#">QC Lot Management</a></li>
+            <li class="nav-item"><a href="#">QC Bulk Edit</a></li>
+            <li class="nav-item"><a href="#">QC Samples</a></li>
+            <li class="nav-item active"><a href="#">QC Settings</a></li>
+          </ul>
+        </div>
+
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2z"/><path d="M12 8v8M8 12h8"/></svg>Drug Master / Panel Master</a></li>
+          <li class="nav-item"><a href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>Instrument Management</a></li>
+          <li class="nav-item"><a href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>Advanced Search</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="footer-label">More info</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 106 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>Updates</a></li>
+          <li class="nav-item"><a href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>Video Tutorial</a></li>
+          <li class="nav-item"><a href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Support</a></li>
+        </ul>
+        <div class="lang-select">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          English - United States
+          <svg class="nav-chevron" style="margin-left:auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="main-header">
+        <h1 class="main-title">QC Settings</h1>
+        <button type="button" class="btn-save">Save Settings</button>
+      </header>
+
+      <div class="main-content">
+        <section class="settings-section">
+          <h2>Number of levels</h2>
+          <p class="settings-desc">Configure the number of QC levels used in your lab services. Adjusting this setting will impact how QC data is recorded and displayed.</p>
+          <div class="options-group">
+            <label class="option-row">
+              <input type="radio" name="levels" value="3" checked />
+              <div class="option-body">
+                <div class="option-title">3 Levels <span class="option-levels">(Upper, Middle, Lower)</span></div>
+              </div>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="levels" value="5" />
+              <div class="option-body">
+                <div class="option-title">5 Levels <span class="option-levels">(Critical High, Upper, Middle, Lower, Critical Low)</span></div>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h2>How should we calculate CV in reports?</h2>
+          <p class="settings-desc">Select your preferred method for calculating Coefficient of Variation.</p>
+          <div class="options-group">
+            <label class="option-row">
+              <input type="radio" name="cv" value="actual" checked />
+              <div class="option-body">
+                <div class="option-title">Use actual SD (based on lab results)</div>
+                <div class="option-sub">We'll calculate the standard deviation from your QC data and use it to get the CV.</div>
+                <div class="option-formula">%CV = ( Standard Deviation / Mean ) × 100</div>
+              </div>
+            </label>
+            <label class="option-row">
+              <input type="radio" name="cv" value="expected" />
+              <div class="option-body">
+                <div class="option-title">Use expected SD (from kit or manual entry)</div>
+                <div class="option-sub">We'll use the SD value provided by the QC kit or entered manually to calculate the CV.</div>
+                <div class="option-formula">%CV = ( Expected SD / Mean ) × 100</div>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-section" id="device-sample-ids">
+          <h2>QC sample IDs by device</h2>
+          <p class="settings-desc">Enter the sample IDs used for QC on each analyzer. Separate multiple IDs with commas.</p>
+
+          <div class="device-toolbar">
+            <div class="device-search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
+              <input type="search" id="device-filter" placeholder="Search devices…" autocomplete="off" />
+            </div>
+            <span class="device-count" id="device-count">6 devices</span>
+          </div>
+
+          <div class="device-list" id="device-list">
+            <article class="device-card" data-device="Abbott Architect c4000">
+              <div class="device-name">Abbott Architect c4000</div>
+              <input type="text" class="device-sample-input" name="sample-ids-abbott" value="QC-ARCH-01, QC-ARCH-02" placeholder="e.g. QC-ARCH-01, QC-ARCH-02" aria-label="QC sample IDs for Abbott Architect c4000" />
+            </article>
+
+            <article class="device-card" data-device="Siemens Atellica IM 1600">
+              <div class="device-name">Siemens Atellica IM 1600</div>
+              <input type="text" class="device-sample-input" name="sample-ids-siemens" value="SIEM-QC-L1, SIEM-QC-L2, SIEM-QC-L3" placeholder="e.g. SIEM-QC-L1, SIEM-QC-L2" aria-label="QC sample IDs for Siemens Atellica IM 1600" />
+            </article>
+
+            <article class="device-card" data-device="Sysmex XN-1000">
+              <div class="device-name">Sysmex XN-1000</div>
+              <input type="text" class="device-sample-input" name="sample-ids-sysmex" value="XN-QC-HEM" placeholder="e.g. XN-QC-HEM, XN-QC-HEM-2" aria-label="QC sample IDs for Sysmex XN-1000" />
+            </article>
+
+            <article class="device-card" data-device="Roche cobas c 503">
+              <div class="device-name">Roche cobas c 503</div>
+              <input type="text" class="device-sample-input" name="sample-ids-roche" value="" placeholder="e.g. COBAS-QC-01, COBAS-QC-02" aria-label="QC sample IDs for Roche cobas c 503" />
+            </article>
+
+            <article class="device-card" data-device="Beckman Coulter AU5800">
+              <div class="device-name">Beckman Coulter AU5800</div>
+              <input type="text" class="device-sample-input" name="sample-ids-beckman" value="AU58-QC-H, AU58-QC-L" placeholder="e.g. AU58-QC-H, AU58-QC-L" aria-label="QC sample IDs for Beckman Coulter AU5800" />
+            </article>
+
+            <article class="device-card" data-device="Ortho Clinical Vitros 5600">
+              <div class="device-name">Ortho Clinical Vitros 5600</div>
+              <input type="text" class="device-sample-input" name="sample-ids-ortho" value="VIT-QC-01" placeholder="e.g. VIT-QC-01, VIT-QC-02" aria-label="QC sample IDs for Ortho Clinical Vitros 5600" />
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const deviceList = document.getElementById('device-list');
+      const deviceFilter = document.getElementById('device-filter');
+      const deviceCount = document.getElementById('device-count');
+
+      function updateDeviceCount() {
+        const visible = deviceList.querySelectorAll('.device-card:not(.hidden-by-search)').length;
+        const total = deviceList.querySelectorAll('.device-card').length;
+        deviceCount.textContent = visible === total
+          ? total + ' device' + (total === 1 ? '' : 's')
+          : visible + ' of ' + total + ' devices';
+      }
+
+      deviceFilter.addEventListener('input', function () {
+        const q = this.value.trim().toLowerCase();
+        deviceList.querySelectorAll('.device-card').forEach(function (card) {
+          const hay = card.dataset.device.toLowerCase();
+          card.classList.toggle('hidden-by-search', q.length > 0 && !hay.includes(q));
+        });
+        updateDeviceCount();
+      });
+
+      updateDeviceCount();
+    })();
+  </script>
+</body>
+</html>
